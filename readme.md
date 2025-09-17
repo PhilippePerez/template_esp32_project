@@ -1,3 +1,47 @@
+template_esp32_project
+
+A template project for ESP32 board development using the Arduino CLI environment. This template is designed for ESP32-based boards, not Arduino hardware.
+
+🛠️ Features
+
+Arduino CLI Environment: Utilizes the Arduino CLI for project setup and management.
+
+ESP32-S3 Support: Tested with ESP32-WROOM-S3-1 (Freenove).
+
+Modular Components:
+
+EventBus.h: Event bus system for inter-component communication.
+
+Scheduler.h: Task scheduling utilities.
+
+Sensor.h: Sensor abstraction layer.
+
+ArduinoLog.h & .cpp: Logging utilities for debugging.
+
+CMake Integration: Includes a CMakeLists.txt for advanced build configurations.
+
+Arduino Sketch: A basic template_esp32_project.ino to get started quickly.
+
+Configuration Files:
+
+sketch.yaml: Project metadata and configuration.
+
+arduino-cli: CLI configuration for board and library management.
+
+📦 Hardware Compatibility
+
+This template has been tested with the following hardware:
+
+ESP32-WROOM-S3-1 (Freenove)
+
+Chip: ESP32-S3 (QFN56, revision v0.2)
+
+Features: WiFi, BLE, Embedded PSRAM 8MB
+
+🚀 Getting Started
+
+Clone the Repository:
+
 Template project for ESP32 board development using the Arduino CLI environment
 ( We are not using Arduino hardware though !)
 
