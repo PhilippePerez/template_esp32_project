@@ -2,6 +2,16 @@ template_esp32_project
 
 A template project for ESP32 board development using the Arduino CLI environment. This template is designed for ESP32-based boards, not Arduino hardware.
 
+The loop in place already takes care of 2 things
+* Scheduling tasks ( for instance polling task on GPIos)
+* Processing events . Tasks use events for communication.
+
+If either an event subscriber or a task should take some time , it has to be executed in a thread an post an event as a result.
+However event bus is not thread safe at the time of writing this documentation so you have to write your own mutex that will
+be used for both eventbus.fire() and eventbus.dispatch()
+
+If you are not dealing with threads yet and just do reasonably little time consuming processing then its all fine.
+
 🛠️ Features
 
 Arduino CLI Environment: Utilizes the Arduino CLI for project setup and management.
