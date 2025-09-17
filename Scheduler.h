@@ -89,9 +89,9 @@ public:
         }
 
         if (tasks.empty()) {
-            return -1;
+            return 0;
         }
-        return tasks.front().alarm - millis();
+        return std::max(tasks.front().alarm - millis(), static_cast<uint32_t>(0));
     }
 };
 

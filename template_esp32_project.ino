@@ -37,7 +37,7 @@ void setup() {
 
 void loop() {
     const auto until_next_alarm = scheduler.dispatch();
-    if (eventBus.idle() && until_next_alarm != -1) {
+    if (eventBus.idle() && until_next_alarm > 0) {
         delay(until_next_alarm);
     }
     eventBus.dispatch();
