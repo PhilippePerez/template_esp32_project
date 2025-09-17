@@ -112,7 +112,7 @@ public:
     }
 
     void subscribe(const std::function<void(const Event<EventType> &)> &callback,
-                         const std::optional<EventType> &type = std::nullopt) {
+                   const std::optional<EventType> &type = std::nullopt) {
         auto filter = [type](auto &event) {
             return !type.has_value() || event.type() == type;
         };
@@ -129,7 +129,15 @@ public:
                 if (!listener.accepts(*event)) {
                     continue;
                 }
-                listener.handle(*event);
+                try {
+                    listener.handle(*event);
+                } catch (std::exception &e) {
+                    if (e.what()) {
+                        Log.error("Event bus listener error:%s\n",e.what());
+                    } else {
+                        Log.error("Event bus listener error.\n");
+                    }
+                }
             }
         }
     }
